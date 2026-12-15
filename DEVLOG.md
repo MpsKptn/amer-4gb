@@ -132,3 +132,37 @@ Fix commit: 3d5fc22.
 ### Next steps
 - Investigate RGB reflection artifacts.
 - Evaluate VRAM pressure and resource residency.
+
+## 2026-12-15 — Phone screen fix
+
+### Changes
+- Ported the daytime phone screen fix from AMER 5.2.7 Legacy.
+- File: `crates/larp-shader/src/emit/by_hash/code.rs`
+- Shader: `PS_DeferredTextured` (`909d7b7af414d9e0`).
+- Added all three GFX10 patch spans (42 insertions).
+- Retained original GPL-3.0-or-later attribution to
+  cicicitroen/pascal-gtx10 and DanShag/deVIant (e55e9739).
+
+### Validation
+- Cargo check and release build passed.
+- Shader tests: 207 passed, 0 failed, 4 ignored.
+- Phone screen working under direct sunlight.
+- No obvious lighting or performance regression.
+- Nighttime behavior not independently tested.
+- No manual shader cache deletion required.
+
+### Upstream comparison
+- AMER 5.2.7 contains the same compositor correction as PR #24.
+- Comparable FPS between 5.2.7 and AMER-DEV.
+- DEV showed better lows in captured screenshots.
+- 5.2.7 showed improved RGB artifact stability during testing.
+- Rare radio stutters occur in both builds.
+
+### Rollback
+- `AMER-DEV/larp-legacy-pre-phone.exe`
+
+### Next priorities
+1. RGB artifact stability.
+2. Indirect lighting and interiors.
+3. VRAM and performance optimization.
+4. Extended gameplay and FG validation.
