@@ -39,7 +39,7 @@
     during testing.
     - Jason's personal vehicle previously failed to start,
     but the issue no longer appears to occur.
-    Cause unkown.
+    Cause unknown.
     - MiniXS: Collision and texture streaming issues observed.
     Not currently reproduced in AMER.
 
@@ -76,7 +76,7 @@ verified inside the runner.
 - Verify baseline behavior.
 - Investigate UI compositing and presentation code.
 
-### DEVLOG finding #002 — Black menu diagnostics
+## Entry #002 — 2026-12-15 — Black menu diagnostics
 
 - **Verified:** Launcher removes all inherited `LARP_*` variables.
 - **Location:** `launcher/LarpUniversalLauncher.cs:3244–3250`.
@@ -95,10 +95,10 @@ verified inside the runner.
 - **Root cause of black menu:** Still unknown.
 - **Next step:** Investigate legacy UI rendering, resource copying and compositing paths.
 
-### DEVLOG finding #003 — Legacy compositor root signature mismatch
+## Entry #003 — 2026-12-15 — Legacy compositor root signature mismatch
 
 - **Branch:** `dev/4gb-legacy`
-- **Base commit:** `fb37790` (origin/amer-legacy, v5.2.5)
+- **Base commit:** `fb37790` (upstream/amer-legacy, v5.2.5)
 - **Reference:** Standard branch, commit `43caa0d`.
 - **File modified:** `crates/larp-gpu/src/planes.rs`
 - **Location:** Line 211.
@@ -108,11 +108,11 @@ verified inside the runner.
 - **Purpose:** Correct the root signature mismatch while preserving Legacy exposure softening functionality.
 - **Hypothesis:** Invalid root constants may contribute to the black menu and loading screens.
 - **Diff verification:** Passed. Exactly one line changed.
-- **Compilation:** Pending.
-- **Runtime testing:** Pending.
-- **Performance impact:** Unknown.
-- **Rollback:** Restore `Num32BitValues: 3` or revert the fix commit.
-- **Root cause of black menu:** Not yet confirmed.
+- **Compilation:** Passed.
+- **Runtime testing:** Passed.
+- **Performance impact:** Unmeasured.
+- **Rollback:** Revert commit `3d5fc22`.
+- **Root cause of black menu:** Legacy compositor root signature mismatch, supported by controlled A/B/A testing.
 
 ### Runtime validation
 - Release compilation successful.
