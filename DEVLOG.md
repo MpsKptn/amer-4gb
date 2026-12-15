@@ -113,3 +113,22 @@ verified inside the runner.
 - **Performance impact:** Unknown.
 - **Rollback:** Restore `Num32BitValues: 3` or revert the fix commit.
 - **Root cause of black menu:** Not yet confirmed.
+
+### Runtime validation
+- Release compilation successful.
+- Main menu, loading screens, pause menu, map and HUD restored.
+- Gameplay and driving stable during initial testing.
+- Relaunch verification passed.
+- Controlled A/B/A comparison passed:
+  - Original Legacy: black menu.
+  - Fixed Legacy: fully functional UI.
+  - Identical executable location, settings and cache.
+- Subjective performance improvement; not benchmarked.
+- RGB reflection artifacts remain unresolved.
+
+Status: Validated.
+Fix commit: 3d5fc22.
+
+### Next steps
+- Investigate RGB reflection artifacts.
+- Evaluate VRAM pressure and resource residency.
